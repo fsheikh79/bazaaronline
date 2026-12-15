@@ -11,9 +11,8 @@ Bhavnagar read the Gujarati pages (`/gu/`) once. These are the lines most worth 
 | Home heading | ભાવનગરની દુકાનો હવે online, ગ્રાહક આવે એ પહેલાં ઓર્ડર તૈયાર. | Bhavnagar's shops now online, order ready before the customer arrives | Main message: worth getting exactly right |
 | Home, shop kinds | નાસ્તાની લારી-કાઉન્ટર | Snack counters | "લારી" means a cart; is that the right picture? |
 | Home, why us | અમે તમારી દુકાને આવીએ | We visit your shop | Only keep if you really visit every shop (open question) |
-| Pricing, Basic | ભાષા: એક | Languages: one | Open question: which one does Basic get? |
-| Pricing, Premium | 3 મહિના સુધી ફેરફાર પ્રાથમિકતાથી | 3 months of priority changes | Clear to a shop owner? |
-| Pricing, yearly care | વાર્ષિક સંભાળ · મરજિયાત | Yearly care · optional | "સંભાળ" vs. "મેન્ટેનન્સ": which word do shop owners use? |
+| Home, why us | લાઇવ થયા પછી પણ મદદ | Help after launch | Sounds natural? |
+| About, promise | તમારા ગ્રાહક, તમારા પૈસા | Your customers, your money | Sounds natural? |
 | Header button | મફત ડેમો જુઓ | Get a free demo | Fine, or "મફત ડેમો મેળવો"? |
 | Demo shop | the product names and the pickup wording | | Do the sweet and farsan names match how Bhavnagar shops write them? |
 

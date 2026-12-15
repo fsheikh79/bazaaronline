@@ -8,13 +8,14 @@ This is a separate project from the Sheikh Tech company site (`shop-websites-sit
 
 ## Tech
 - Next.js (App Router) + TypeScript + Tailwind CSS v4, static export (`output: "export"`, trailing slashes)
-  for Cloudflare Pages. No server code, no database.
+  for Vercel (or Cloudflare Pages). No server code, no database.
 - Fonts (next/font): Playfair Display (headings), Inter (body), Noto Sans Gujarati (Gujarati).
 - Mobile-first: most visitors are shop owners on Android phones, often on slow 4G.
 
 ## Pages
-- Built: `/` home, `/demo/` live demo, `/pricing/` (packages, yearly care and domain cost from `site.ts`),
-  `/about/` (story, promises, the three owners, how we work) and `/contact/` (form that opens WhatsApp, contact cards).
+- Bazaar Online is a sample/showcase site shown to clients. It has NO prices and no pricing page:
+  prices live only on the TriTech Web company site. Never add prices, packages or a pricing page here.
+- Built: `/` home, `/demo/` live demo, `/about/` (story, promises, the three owners, how we work) and `/contact/` (form that opens WhatsApp, contact cards).
 - Owners are `owners` in `site.ts`; photos go in `public/team/<firstName>.jpg`, initials until then.
 - Payment terms (advance or full) are not decided for Bazaar Online: do not state any until the owner does.
 - `/demo/sweets/` is the sample shop (`src/components/demo/DemoShop.tsx`, products in `src/config/demoShop.ts`).
@@ -23,9 +24,9 @@ This is a separate project from the Sheikh Tech company site (`shop-websites-sit
   (`site.whatsapp`) marked "SAMPLE ORDER", and the UPI QR is a drawn, non-scannable picture marked "DEMO".
 
 ## Two languages
-- English at `/`, `/demo/`, `/pricing/`, `/about/`, `/contact/`; Gujarati at the same paths under `/gu/`.
+- English at `/`, `/demo/`, `/about/`, `/contact/`; Gujarati at the same paths under `/gu/`.
 - All wording is in `src/i18n/en.ts` and `src/i18n/gu.ts` (same keys; TypeScript checks this). `{name}`-style
-  markers are filled by `tr()` / `fill()` in `src/i18n/index.ts`. Bilingual business data (packages, owners,
+  markers are filled by `tr()` / `fill()` in `src/i18n/index.ts`. Bilingual business data (owners,
   hours) is `{ en, gu }` in `site.ts`.
 - Each page is one view in `src/views/` that takes `lang`; `src/app/(site)/` (English) and `src/app/(gu)/gu/`
   (Gujarati, `<html lang="gu" class="gu">`) are thin wrappers. Add a page in both, and to `src/config/nav.ts`.

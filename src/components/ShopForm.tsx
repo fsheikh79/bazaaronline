@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { packages, rupees } from "@/config/site";
 import { getDict, tr, type Lang } from "@/i18n";
 import { whatsappLink } from "@/lib/contact";
 import { WhatsappIcon } from "./icons";
 
 
-type Fields = { shop: string; owner: string; phone: string; area: string; type: string; pkg: string; message: string };
+type Fields = { shop: string; owner: string; phone: string; area: string; type: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
 /** 10-digit Indian mobile number, with or without +91 / 0 in front. */
@@ -21,8 +20,7 @@ const inputCls =
 
 export function ShopForm({ lang }: { lang: Lang }) {
   const t = getDict(lang).form;
-  const packageChoices = [...packages.map((p) => `${p.name[lang]} (${rupees(p.price)})`), t.notSure];
-  const [f, setF] = useState<Fields>({ shop: "", owner: "", phone: "", area: "", type: "", pkg: "", message: "" });
+  const [f, setF] = useState<Fields>({ shop: "", owner: "", phone: "", area: "", type: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setF((v) => ({ ...v, [k]: e.target.value }));
@@ -50,7 +48,6 @@ export function ShopForm({ lang }: { lang: Lang }) {
       `${t.wa.phone}: ${cleanPhone(f.phone)}`,
       f.area.trim() ? `${t.wa.area}: ${f.area.trim()}` : null,
       `${t.wa.type}: ${f.type}`,
-      f.pkg ? `${t.wa.pkg}: ${f.pkg}` : null,
       f.message.trim() ? `${t.wa.message}: ${f.message.trim()}` : null,
     ]
       .filter((l) => l !== null)
@@ -96,17 +93,6 @@ export function ShopForm({ lang }: { lang: Lang }) {
             <option key={o}>{o}</option>
           ))}
         </select>,
-      )}
-      {field(
-        "pkg",
-        t.pkg,
-        <select {...a11y("pkg")} value={f.pkg} onChange={set("pkg")} className={inputCls}>
-          <option value="">{t.choose}</option>
-          {packageChoices.map((o) => (
-            <option key={o}>{o}</option>
-          ))}
-        </select>,
-        true,
       )}
       <div className="sm:col-span-2">
         {field(

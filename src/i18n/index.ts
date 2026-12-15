@@ -8,7 +8,7 @@ export const langs: Lang[] = ["en", "gu"];
 
 export const getDict = (lang: Lang): Dict => (lang === "gu" ? gu : en);
 
-/** "/pricing/" → "/gu/pricing/" for Gujarati. */
+/** "/about/" → "/gu/about/" for Gujarati. */
 export const localePath = (lang: Lang, path: string) => (lang === "gu" ? `/gu${path}` : path);
 
 /** The same page in the other language, from the current pathname. */
