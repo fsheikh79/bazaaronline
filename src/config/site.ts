@@ -35,3 +35,46 @@ export const siteUrl = `https://${site.domain.replace(/[[\]]/g, "")}`;
 
 /** Where the sample shop lives. */
 export const demoShopPath = "/demo/sweets/";
+
+export type Package = {
+  id: "basic" | "standard" | "premium";
+  name: string;
+  price: number;
+  popular?: boolean;
+  /** Short line under the price. */
+  forWho: string;
+  /** What is new in this package (the ones above include everything below them). */
+  features: string[];
+};
+
+/** Prices are one-time, for the website. Domain and yearly care are separate (below). */
+export const packages: Package[] = [
+  {
+    id: "basic",
+    name: "Basic",
+    price: 5999,
+    forWho: "A small shop getting online for the first time",
+    features: ["Up to 30 products", "WhatsApp + call ordering", "UPI QR payment", "10 product photos"],
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    price: 7999,
+    popular: true,
+    forWho: "Most sweet and farsan shops",
+    features: ["Up to 80 products", "Gujarati + English", "25 product photos", "Google Maps listing help", "1 festival banner"],
+  },
+  {
+    id: "premium",
+    name: "Premium",
+    price: 9999,
+    forWho: "Bigger shops with gift boxes and bulk orders",
+    features: ["Unlimited products", "Full photo shoot at your shop", "1 Instagram reel", "Gift box and bulk order section", "3 months of priority changes"],
+  },
+];
+
+export const yearlyCare = { min: 1500, max: 2000, includes: ["Price changes", "New photos", "Festival banners", "Domain renewal"] };
+/** About this much a year, paid by the shop, registered in the shop owner's name. */
+export const domainCostPerYear = 550;
+
+export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
