@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isPlaceholder, type Owner } from "@/config/site";
+import { fill, getDict, type Lang } from "@/i18n";
 
 /** Runs at build time: uses public/team/<firstName>.jpg if it exists, otherwise initials. */
 function photoFor(owner: Owner) {
@@ -20,24 +21,25 @@ function initials(name: string) {
     .join("");
 }
 
-export function OwnerCard({ owner }: { owner: Owner }) {
+export function OwnerCard({ owner, lang }: { owner: Owner; lang: Lang }) {
+  const a = getDict(lang).about;
   const photo = photoFor(owner);
   return (
     <li className="flex flex-col items-center rounded-2xl border border-line bg-white p-6 text-center md:p-8">
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element -- static export, small square photo
-        <img src={photo} alt={`Photo of ${owner.name}`} width={128} height={128} className="h-32 w-32 rounded-full object-cover" />
+        <img src={photo} alt={fill(a.photoAlt, { name: owner.name })} width={128} height={128} className="h-32 w-32 rounded-full object-cover" />
       ) : (
         <span className="grid h-32 w-32 place-items-center rounded-full bg-maroon font-serif text-4xl font-bold text-gold" aria-hidden>
           {initials(owner.name)}
         </span>
       )}
       <h3 className="mt-5 font-serif text-2xl font-bold">{owner.name}</h3>
-      <p className="mt-1 font-semibold text-gold-text">{owner.role}</p>
-      <p className="mt-2 text-muted">{owner.bio}</p>
+      <p className="mt-1 font-semibold text-gold-text">{owner.role[lang]}</p>
+      <p className="mt-2 text-muted">{owner.bio[lang]}</p>
       {owner.profile && (
         <a href={owner.profile} target="_blank" rel="noopener" className="mt-4 font-semibold text-maroon underline-offset-2 hover:underline">
-          View profile
+          {a.profile}
         </a>
       )}
     </li>

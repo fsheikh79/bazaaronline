@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { pickupSlots, products, weights, type Category, type Product } from "@/config/demoShop";
 import { site } from "@/config/site";
 import { phoneLink, whatsappLink } from "@/lib/contact";
@@ -190,7 +190,15 @@ function ProductCard({ p, lang, count, onAdd }: { p: Product; lang: Lang; count:
 }
 
 export function DemoShop() {
-  const [lang, setLang] = useState<Lang>("en");
+  // Opens in Gujarati when linked with ?lang=gu (from the Gujarati pages); the toggle wins after that.
+  const urlLang = useSyncExternalStore(
+    () => () => {},
+    (): Lang => (new URLSearchParams(window.location.search).get("lang") === "gu" ? "gu" : "en"),
+    (): Lang => "en",
+  );
+  const [chosen, setLang] = useState<Lang | null>(null);
+  const lang = chosen ?? urlLang;
+  const home = urlLang === "gu" ? "/gu/" : "/";
   const t = T[lang];
   const [tab, setTab] = useState<"all" | Category>("all");
   const [cart, setCart] = useState<Record<string, Line>>({});
@@ -252,7 +260,7 @@ export function DemoShop() {
       {/* Sample label: always visible */}
       <div className="bg-gold px-4 py-2 text-center text-sm font-semibold text-[#2b1d08]">
         {t.sample}{" "}
-        <Link href="/demo/" target="_top" className="underline underline-offset-2">
+        <Link href={`${home}demo/`} target="_top" className="underline underline-offset-2">
           {t.back}
         </Link>
       </div>
@@ -457,7 +465,7 @@ export function DemoShop() {
         <p>{t.footer}</p>
         <p className="mt-2">
           {t.madeBy}{" "}
-          <Link href="/" target="_top" className="font-semibold text-gold underline-offset-2 hover:underline">
+          <Link href={home} target="_top" className="font-semibold text-gold underline-offset-2 hover:underline">
             {site.name}
           </Link>
         </p>

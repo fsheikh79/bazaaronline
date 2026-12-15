@@ -131,3 +131,30 @@ body {
 .font-serif {
   font-variant-numeric: lining-nums;
 }
+
+/* Gujarati pages (<html class="gu">): Gujarati font everywhere, roomier lines, no fake italics or wide letter spacing. */
+html.gu body {
+  font-family: var(--font-gujarati), var(--font-inter), sans-serif;
+}
+html.gu .font-serif,
+html.gu .font-sans {
+  font-family: var(--font-gujarati), var(--font-inter), sans-serif;
+}
+html.gu h1,
+html.gu h2,
+html.gu h3 {
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+}
+html.gu em {
+  font-style: normal;
+}
+html.gu [class*="tracking-"] {
+  letter-spacing: 0.02em;
+}
+html.gu .logo-line {
+  letter-spacing: 0.04em;
+}
+html.gu .brand-name {
+  font-family: var(--font-playfair), Georgia, serif;
+}

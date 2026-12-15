@@ -18,10 +18,21 @@ This is a separate project from the Sheikh Tech company site (`shop-websites-sit
 - Owners are `owners` in `site.ts`; photos go in `public/team/<firstName>.jpg`, initials until then.
 - Payment terms (advance or full) are not decided for Bazaar Online: do not state any until the owner does.
 - `/demo/sweets/` is the sample shop (`src/components/demo/DemoShop.tsx`, products in `src/config/demoShop.ts`).
-  It has its own root layout in `src/app/(demo)/`; the main site is in `src/app/(site)/`; the 404 page is
+  It has its own root layout in `src/app/(demo)/`; the main site is in `src/app/(site)/` and `src/app/(gu)/`; the 404 page is
   `src/app/global-not-found.tsx`. It is always labelled "Sample website", WhatsApp orders go to OUR number
   (`site.whatsapp`) marked "SAMPLE ORDER", and the UPI QR is a drawn, non-scannable picture marked "DEMO".
-- The Gujarati version is a later step; the header shows "EN | ગુજરાતી" but Gujarati is not a link yet.
+
+## Two languages
+- English at `/`, `/demo/`, `/pricing/`, `/about/`, `/contact/`; Gujarati at the same paths under `/gu/`.
+- All wording is in `src/i18n/en.ts` and `src/i18n/gu.ts` (same keys; TypeScript checks this). `{name}`-style
+  markers are filled by `tr()` / `fill()` in `src/i18n/index.ts`. Bilingual business data (packages, owners,
+  hours) is `{ en, gu }` in `site.ts`.
+- Each page is one view in `src/views/` that takes `lang`; `src/app/(site)/` (English) and `src/app/(gu)/gu/`
+  (Gujarati, `<html lang="gu" class="gu">`) are thin wrappers. Add a page in both, and to `src/config/nav.ts`.
+- Every page has a canonical link and an en/gu hreflang pair (`src/i18n/meta.ts`).
+- The demo shop opens in Gujarati with `/demo/sweets/?lang=gu`; the Gujarati pages link there.
+- Tech words stay in English letters (website, WhatsApp, UPI, QR, domain, online). Doubtful lines for a
+  native speaker to check: `GUJARATI-CHECK.md`.
 
 ## Permanent rules
 1. Never invent testimonials, client names, logos, reviews, ratings, client counts, numbers or awards.

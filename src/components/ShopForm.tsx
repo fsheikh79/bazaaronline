@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { packages, rupees, site } from "@/config/site";
+import { packages, rupees } from "@/config/site";
+import { getDict, tr, type Lang } from "@/i18n";
 import { whatsappLink } from "@/lib/contact";
 import { WhatsappIcon } from "./icons";
 
-const shopTypes = ["Sweets and farsan", "Farsan and namkeen", "Snack counter", "Bakery or cakes", "Dairy", "Dry fruits", "Other"];
-const packageChoices = [...packages.map((p) => `${p.name} (${rupees(p.price)})`), "Not sure yet"];
 
 type Fields = { shop: string; owner: string; phone: string; area: string; type: string; pkg: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -20,7 +19,9 @@ function cleanPhone(v: string) {
 const inputCls =
   "mt-2 h-12 w-full rounded-lg border border-line bg-white px-3 text-base text-ink aria-[invalid=true]:border-red-700";
 
-export function ShopForm() {
+export function ShopForm({ lang }: { lang: Lang }) {
+  const t = getDict(lang).form;
+  const packageChoices = [...packages.map((p) => `${p.name[lang]} (${rupees(p.price)})`), t.notSure];
   const [f, setF] = useState<Fields>({ shop: "", owner: "", phone: "", area: "", type: "", pkg: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -31,10 +32,10 @@ export function ShopForm() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const err: Errors = {};
-    if (!f.shop.trim()) err.shop = "Please write your shop's name.";
-    if (!f.owner.trim()) err.owner = "Please write your name.";
-    if (!cleanPhone(f.phone)) err.phone = "Please write a 10-digit mobile number, like 98765 43210.";
-    if (!f.type) err.type = "Please choose the type of shop.";
+    if (!f.shop.trim()) err.shop = t.errShop;
+    if (!f.owner.trim()) err.owner = t.errOwner;
+    if (!cleanPhone(f.phone)) err.phone = t.errPhone;
+    if (!f.type) err.type = t.errType;
     setErrors(err);
     const first = (["shop", "owner", "phone", "type"] as const).find((k) => err[k]);
     if (first) {
@@ -42,15 +43,15 @@ export function ShopForm() {
       return;
     }
     const text = [
-      `Hi ${site.name}, I want a website for my shop.`,
+      tr(lang, t.wa.hi),
       "",
-      `Shop: ${f.shop.trim()}`,
-      `Owner: ${f.owner.trim()}`,
-      `Phone: ${cleanPhone(f.phone)}`,
-      f.area.trim() ? `Area: ${f.area.trim()}` : null,
-      `Type of shop: ${f.type}`,
-      f.pkg ? `Package: ${f.pkg}` : null,
-      f.message.trim() ? `Message: ${f.message.trim()}` : null,
+      `${t.wa.shop}: ${f.shop.trim()}`,
+      `${t.wa.owner}: ${f.owner.trim()}`,
+      `${t.wa.phone}: ${cleanPhone(f.phone)}`,
+      f.area.trim() ? `${t.wa.area}: ${f.area.trim()}` : null,
+      `${t.wa.type}: ${f.type}`,
+      f.pkg ? `${t.wa.pkg}: ${f.pkg}` : null,
+      f.message.trim() ? `${t.wa.message}: ${f.message.trim()}` : null,
     ]
       .filter((l) => l !== null)
       .join("\n");
@@ -60,7 +61,7 @@ export function ShopForm() {
   const field = (k: keyof Fields, label: string, el: React.ReactNode, optional = false) => (
     <div>
       <label htmlFor={`f-${k}`} className="font-semibold">
-        {label} {optional && <span className="font-normal text-muted">(optional)</span>}
+        {label} {optional && <span className="font-normal text-muted">{t.optional}</span>}
       </label>
       {el}
       {errors[k] && (
@@ -78,31 +79,31 @@ export function ShopForm() {
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
-      {field("shop", "Shop name", <input {...a11y("shop")} value={f.shop} onChange={set("shop")} className={inputCls} />)}
-      {field("owner", "Your name", <input {...a11y("owner")} value={f.owner} onChange={set("owner")} autoComplete="name" className={inputCls} />)}
+      {field("shop", t.shop, <input {...a11y("shop")} value={f.shop} onChange={set("shop")} className={inputCls} />)}
+      {field("owner", t.owner, <input {...a11y("owner")} value={f.owner} onChange={set("owner")} autoComplete="name" className={inputCls} />)}
       {field(
         "phone",
-        "Mobile number",
+        t.phone,
         <input {...a11y("phone")} value={f.phone} onChange={set("phone")} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className={inputCls} />,
       )}
-      {field("area", "Area in the city", <input {...a11y("area")} value={f.area} onChange={set("area")} className={inputCls} />, true)}
+      {field("area", t.area, <input {...a11y("area")} value={f.area} onChange={set("area")} className={inputCls} />, true)}
       {field(
         "type",
-        "Type of shop",
+        t.type,
         <select {...a11y("type")} value={f.type} onChange={set("type")} className={inputCls}>
-          <option value="">Choose one</option>
-          {shopTypes.map((t) => (
-            <option key={t}>{t}</option>
+          <option value="">{t.choose}</option>
+          {t.shopTypes.map((o) => (
+            <option key={o}>{o}</option>
           ))}
         </select>,
       )}
       {field(
         "pkg",
-        "Package",
+        t.pkg,
         <select {...a11y("pkg")} value={f.pkg} onChange={set("pkg")} className={inputCls}>
-          <option value="">Choose one</option>
-          {packageChoices.map((t) => (
-            <option key={t}>{t}</option>
+          <option value="">{t.choose}</option>
+          {packageChoices.map((o) => (
+            <option key={o}>{o}</option>
           ))}
         </select>,
         true,
@@ -110,13 +111,13 @@ export function ShopForm() {
       <div className="sm:col-span-2">
         {field(
           "message",
-          "Anything else?",
+          t.message,
           <textarea
             {...a11y("message")}
             value={f.message}
             onChange={set("message")}
             rows={4}
-            placeholder="For example: about how many products you sell, or a good time to call."
+            placeholder={t.messagePh}
             className={`${inputCls} h-auto py-3`}
           />,
           true,
@@ -124,10 +125,10 @@ export function ShopForm() {
       </div>
       <div className="sm:col-span-2">
         <button type="submit" className="btn w-full bg-wa text-white hover:brightness-110">
-          <WhatsappIcon className="h-5 w-5" /> Send on WhatsApp
+          <WhatsappIcon className="h-5 w-5" /> {t.send}
         </button>
         <p className="mt-2 text-center text-sm text-muted">
-          This opens WhatsApp with your details written in. Nothing is sent until you press send there.
+          {t.sendNote}
         </p>
       </div>
     </form>

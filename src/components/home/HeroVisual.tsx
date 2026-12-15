@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { getDict, type Lang } from "@/i18n";
 import { QrIcon, TickIcon } from "../icons";
 import { ShopMock } from "./ShopMock";
 
@@ -21,9 +22,11 @@ function Mandala({ className }: { className?: string }) {
   );
 }
 
-export function HeroVisual() {
+export function HeroVisual({ lang }: { lang: Lang }) {
+  const h = getDict(lang).home;
+  const c = getDict(lang).common;
   return (
-    <div className="relative mx-auto w-full max-w-[680px] lg:max-w-none" role="img" aria-label="A drawing of the sample shop website on a laptop and a phone, with a new pickup order on WhatsApp and a UPI payment">
+    <div className="relative mx-auto w-full max-w-[680px] lg:max-w-none" role="img" aria-label={h.visualAria}>
       <Mandala className="pointer-events-none absolute -top-24 -right-40 hidden w-[560px] text-gold/40 lg:block" />
 
       <div className="relative pr-[22%] pb-24 sm:pb-14">
@@ -51,20 +54,20 @@ export function HeroVisual() {
 
         {/* WhatsApp order bubble */}
         <div className="float-slow absolute bottom-0 left-[-2%] w-[min(270px,64%)] rounded-xl rounded-tl-sm bg-[#dcf8c6] p-2.5 text-[12px] sm:p-3 leading-snug text-ink shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)] sm:left-[-6%] sm:text-sm">
-          <p className="font-semibold text-wa">New pickup order</p>
-          <p>Kaju Katli 500 g · Khaman 1 kg</p>
+          <p className="font-semibold text-wa">{h.bubbleTitle}</p>
+          <p>{h.bubbleItems}</p>
           <p className="flex items-center gap-1">
-            Pickup: today, 6:30 PM · UPI paid <TickIcon className="h-4 w-4" />
+            {h.bubblePickup} <TickIcon className="h-4 w-4" />
           </p>
-          <p className="mt-0.5 text-right text-[11px] text-muted">Sample order</p>
+          <p className="mt-0.5 text-right text-[11px] text-muted">{c.sampleOrder}</p>
         </div>
 
         {/* UPI chip */}
         <div className="absolute right-0 bottom-2 flex items-center gap-2 rounded-xl bg-white px-3 py-2 sm:right-[10%] sm:gap-3 sm:px-4 sm:py-2.5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.4)]">
           <QrIcon className="h-6 w-6 text-ink sm:h-7 sm:w-7" />
           <span className="text-[12px] leading-tight sm:text-sm">
-            <span className="block font-semibold">UPI QR</span>
-            <span className="text-muted">paid to the shop</span>
+            <span className="block font-semibold">{h.upiTitle}</span>
+            <span className="text-muted">{h.upiText}</span>
           </span>
         </div>
       </div>
