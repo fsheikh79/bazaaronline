@@ -13,7 +13,11 @@ This is a separate project from the Sheikh Tech company site (`shop-websites-sit
 - Mobile-first: most visitors are shop owners on Android phones, often on slow 4G.
 
 ## Pages
-- `/` home (built). `/demo/`, `/pricing/`, `/about/`, `/contact/` are placeholders until their step.
+- `/` home and `/demo/` live demo page (built). `/pricing/`, `/about/`, `/contact/` are placeholders until their step.
+- `/demo/sweets/` is the sample shop (`src/components/demo/DemoShop.tsx`, products in `src/config/demoShop.ts`).
+  It has its own root layout in `src/app/(demo)/`; the main site is in `src/app/(site)/`; the 404 page is
+  `src/app/global-not-found.tsx`. It is always labelled "Sample website", WhatsApp orders go to OUR number
+  (`site.whatsapp`) marked "SAMPLE ORDER", and the UPI QR is a drawn, non-scannable picture marked "DEMO".
 - The Gujarati version is a later step; the header shows "EN | ગુજરાતી" but Gujarati is not a link yet.
 
 ## Permanent rules

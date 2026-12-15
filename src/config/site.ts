@@ -29,3 +29,9 @@ export function isPlaceholder(value: string) {
 
 export const defaultWhatsappText =
   "Hi Bazaar Online, I saw your website. I want a website for my shop. Shop name: …, Area: …";
+
+/** Full site address, e.g. "https://bazaaronline.in" (QR code). Until the domain is real, the bracketed name is used without brackets. */
+export const siteUrl = `https://${site.domain.replace(/[[\]]/g, "")}`;
+
+/** Where the sample shop lives. */
+export const demoShopPath = "/demo/sweets/";
