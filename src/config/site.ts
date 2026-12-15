@@ -78,3 +78,20 @@ export const yearlyCare = { min: 1500, max: 2000, includes: ["Price changes", "N
 export const domainCostPerYear = 550;
 
 export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+export type Owner = {
+  name: string;
+  /** Photo file: public/team/<firstName>.jpg (lower case). Without it, initials are shown. */
+  firstName: string;
+  role: string;
+  bio: string;
+  /** Full LinkedIn or Instagram profile link; the button shows only when this is filled in. */
+  profile?: string;
+};
+
+/** The three owners. Replace the [PLACEHOLDERS] with real names and one-line bios. */
+export const owners: Owner[] = [
+  { name: "[NAME 1]", firstName: "[name1]", role: "[Founder, websites and technology]", bio: "[One-line bio]" },
+  { name: "[NAME 2]", firstName: "[name2]", role: "[Co-founder, sales and clients]", bio: "[One-line bio]" },
+  { name: "[NAME 3]", firstName: "[name3]", role: "[Co-founder, design, photos and video]", bio: "[One-line bio]" },
+];

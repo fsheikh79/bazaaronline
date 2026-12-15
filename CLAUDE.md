@@ -13,8 +13,9 @@ This is a separate project from the Sheikh Tech company site (`shop-websites-sit
 - Mobile-first: most visitors are shop owners on Android phones, often on slow 4G.
 
 ## Pages
-- Built: `/` home, `/demo/` live demo, `/pricing/` (packages, yearly care and domain cost from `site.ts`).
-  `/about/` and `/contact/` are placeholders until their step.
+- Built: `/` home, `/demo/` live demo, `/pricing/` (packages, yearly care and domain cost from `site.ts`),
+  `/about/` (story, promises, the three owners, how we work) and `/contact/` (form that opens WhatsApp, contact cards).
+- Owners are `owners` in `site.ts`; photos go in `public/team/<firstName>.jpg`, initials until then.
 - Payment terms (advance or full) are not decided for Bazaar Online: do not state any until the owner does.
 - `/demo/sweets/` is the sample shop (`src/components/demo/DemoShop.tsx`, products in `src/config/demoShop.ts`).
   It has its own root layout in `src/app/(demo)/`; the main site is in `src/app/(site)/`; the 404 page is
